@@ -177,6 +177,8 @@ git push -u origin main
 
 </details>
 
+
+
 ## Notes
 
 - Use the **UP ARROW** and **DOWN ARROW** in the terminal to scroll through past commands.
@@ -383,7 +385,27 @@ curl -X POST https://denisecase-ml-penguin-predictor.hf.space/predict `
 curl -X POST https://denisecase-ml-penguin-predictor.hf.space/predict \
      -H "Content-Type: application/json" \
      -d '{"bill_length_mm": 39.1, "bill_depth_mm": 18.7, "flipper_length_mm": 181, "body_mass_g": 3750}'
+
 ```
+## Phase 4. Technical Modification
+
+For Phase 4, I created a customized copy of the example FastAPI service named
+`src/mlstudio/serve_abdellah.py`.
+
+I kept the existing `/predict` endpoint and added a new `GET /health` endpoint.
+The new endpoint confirms that the API is running and provides useful service
+information, including the author, model path, model status, expected feature
+count, and feature names.
+
+I chose this modification because a health endpoint is a common feature in
+deployed web services. It allows users, monitoring tools, and hosting platforms
+to verify that the API and its model are available without submitting a full
+prediction request.
+
+I ran the customized service with:
+
+```shell
+uv run fastapi dev src/mlstudio/serve_abdellah.py
 
 ## Findings and Visuals
 

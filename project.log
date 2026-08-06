@@ -468,3 +468,121 @@ dtype: int64
 2026-08-03 23:11:50 | INFO | M06 | Features: ['bill_length_mm', 'bill_depth_mm', 'flipper_length_mm', 'body_mass_g']
 2026-08-03 23:11:50 | INFO | M06 | Artifact: artifacts\model.joblib
 2026-08-03 23:11:50 | INFO | M06 | ========================
+2026-08-05 22:11:08 | INFO | M06 | === RUN START ===
+2026-08-05 22:11:08 | INFO | M06 | project=M06
+2026-08-05 22:11:08 | INFO | M06 | repo_dir=ml-06-serving
+2026-08-05 22:11:08 | INFO | M06 | python=3.14.2
+2026-08-05 22:11:08 | INFO | M06 | os=Windows 11
+2026-08-05 22:11:08 | INFO | M06 | shell=powershell
+2026-08-05 22:11:08 | INFO | M06 | cwd=.
+2026-08-05 22:11:08 | INFO | M06 | github_actions=False
+2026-08-05 22:11:08 | INFO | M06 | Loading model from: artifacts\model.joblib
+2026-08-05 22:11:08 | INFO | M06 | Model loaded successfully
+2026-08-05 22:11:12 | INFO | M06 | === RUN START ===
+2026-08-05 22:11:12 | INFO | M06 | project=M06
+2026-08-05 22:11:12 | INFO | M06 | repo_dir=ml-06-serving
+2026-08-05 22:11:12 | INFO | M06 | python=3.14.2
+2026-08-05 22:11:12 | INFO | M06 | os=Windows 11
+2026-08-05 22:11:12 | INFO | M06 | shell=powershell
+2026-08-05 22:11:12 | INFO | M06 | cwd=.
+2026-08-05 22:11:12 | INFO | M06 | github_actions=False
+2026-08-05 22:11:12 | INFO | M06 | Loading model from: artifacts\model.joblib
+2026-08-05 22:11:12 | INFO | M06 | Model loaded successfully
+2026-08-05 22:12:17 | INFO | M06 | Health endpoint requested
+2026-08-05 22:19:35 | INFO | ML | === RUN START ===
+2026-08-05 22:19:35 | INFO | ML | project=ML
+2026-08-05 22:19:35 | INFO | ML | repo_dir=ml-06-serving
+2026-08-05 22:19:35 | INFO | ML | python=3.14.2
+2026-08-05 22:19:35 | INFO | ML | os=Windows 11
+2026-08-05 22:19:35 | INFO | ML | shell=powershell
+2026-08-05 22:19:35 | INFO | ML | cwd=.
+2026-08-05 22:19:35 | INFO | ML | github_actions=False
+2026-08-05 22:19:35 | INFO | M06 | === RUN START ===
+2026-08-05 22:19:35 | INFO | M06 | project=M06
+2026-08-05 22:19:35 | INFO | M06 | repo_dir=ml-06-serving
+2026-08-05 22:19:35 | INFO | M06 | python=3.14.2
+2026-08-05 22:19:35 | INFO | M06 | os=Windows 11
+2026-08-05 22:19:35 | INFO | M06 | shell=powershell
+2026-08-05 22:19:35 | INFO | M06 | cwd=.
+2026-08-05 22:19:35 | INFO | M06 | github_actions=False
+2026-08-05 22:19:35 | INFO | M06 | Loading dataset: penguins
+2026-08-05 22:19:35 | INFO | M06 | Loaded: 344 rows, 7 columns
+2026-08-05 22:19:35 | INFO | M06 | Model rows (after dropping missing): 342
+2026-08-05 22:19:35 | INFO | M06 | Loading dataset: penguins
+2026-08-05 22:19:35 | INFO | M06 | Loaded: 344 rows, 7 columns
+2026-08-05 22:19:35 | INFO | M06 | Model rows (after dropping missing): 342
+2026-08-05 22:19:35 | INFO | M06 | Loading dataset: penguins
+2026-08-05 22:19:35 | INFO | M06 | Loaded: 344 rows, 7 columns
+2026-08-05 22:19:35 | INFO | M06 | Model rows (after dropping missing): 342
+2026-08-05 22:19:35 | INFO | M06 | Loading dataset: penguins
+2026-08-05 22:19:35 | INFO | M06 | Loaded: 344 rows, 7 columns
+2026-08-05 22:19:35 | INFO | M06 | Model rows (after dropping missing): 342
+2026-08-05 22:19:35 | INFO | M06 | Train instances: 273
+2026-08-05 22:19:35 | INFO | M06 | Test instances:  69
+2026-08-05 22:19:35 | INFO | M06 | Loading dataset: penguins
+2026-08-05 22:19:35 | INFO | M06 | Loaded: 344 rows, 7 columns
+2026-08-05 22:19:35 | INFO | M06 | Model rows (after dropping missing): 342
+2026-08-05 22:19:35 | INFO | M06 | Train instances: 273
+2026-08-05 22:19:35 | INFO | M06 | Test instances:  69
+2026-08-05 22:19:35 | INFO | M06 | Loading dataset: penguins
+2026-08-05 22:19:35 | INFO | M06 | Loaded: 344 rows, 7 columns
+2026-08-05 22:19:35 | INFO | M06 | Model rows (after dropping missing): 342
+2026-08-05 22:19:35 | INFO | M06 | Train instances: 273
+2026-08-05 22:19:35 | INFO | M06 | Test instances:  69
+2026-08-05 22:19:35 | INFO | M06 | Loading dataset: penguins
+2026-08-05 22:19:35 | INFO | M06 | Loaded: 344 rows, 7 columns
+2026-08-05 22:19:35 | INFO | M06 | Model rows (after dropping missing): 342
+2026-08-05 22:19:35 | INFO | M06 | Train instances: 273
+2026-08-05 22:19:35 | INFO | M06 | Test instances:  69
+2026-08-05 22:19:35 | INFO | M06 | Loading dataset: penguins
+2026-08-05 22:19:35 | INFO | M06 | Loaded: 344 rows, 7 columns
+2026-08-05 22:19:35 | INFO | M06 | Model rows (after dropping missing): 342
+2026-08-05 22:19:35 | INFO | M06 | Train instances: 273
+2026-08-05 22:19:35 | INFO | M06 | Test instances:  69
+2026-08-05 22:19:35 | INFO | M06 | Training RandomForestClassifier on 273 instances
+2026-08-05 22:19:36 | INFO | M06 | Training complete
+2026-08-05 22:19:36 | INFO | M06 | Loading dataset: penguins
+2026-08-05 22:19:36 | INFO | M06 | Loaded: 344 rows, 7 columns
+2026-08-05 22:19:36 | INFO | M06 | Model rows (after dropping missing): 342
+2026-08-05 22:19:36 | INFO | M06 | Train instances: 273
+2026-08-05 22:19:36 | INFO | M06 | Test instances:  69
+2026-08-05 22:19:36 | INFO | M06 | Training RandomForestClassifier on 273 instances
+2026-08-05 22:19:36 | INFO | M06 | Training complete
+2026-08-05 22:19:36 | INFO | M06 | Loading dataset: penguins
+2026-08-05 22:19:36 | INFO | M06 | Loaded: 344 rows, 7 columns
+2026-08-05 22:19:36 | INFO | M06 | Model rows (after dropping missing): 342
+2026-08-05 22:19:36 | INFO | M06 | Train instances: 273
+2026-08-05 22:19:36 | INFO | M06 | Test instances:  69
+2026-08-05 22:19:36 | INFO | M06 | Training RandomForestClassifier on 273 instances
+2026-08-05 22:19:36 | INFO | M06 | Training complete
+2026-08-05 22:19:36 | INFO | M06 | Loading dataset: penguins
+2026-08-05 22:19:36 | INFO | M06 | Loaded: 344 rows, 7 columns
+2026-08-05 22:19:36 | INFO | M06 | Model rows (after dropping missing): 342
+2026-08-05 22:19:36 | INFO | M06 | Train instances: 273
+2026-08-05 22:19:36 | INFO | M06 | Test instances:  69
+2026-08-05 22:19:36 | INFO | M06 | Training RandomForestClassifier on 273 instances
+2026-08-05 22:19:37 | INFO | M06 | Training complete
+2026-08-05 22:19:37 | INFO | M06 | Test accuracy: 1.000
+2026-08-05 22:19:37 | INFO | M06 | Loading dataset: penguins
+2026-08-05 22:19:37 | INFO | M06 | Loaded: 344 rows, 7 columns
+2026-08-05 22:19:37 | INFO | M06 | Model rows (after dropping missing): 342
+2026-08-05 22:19:37 | INFO | M06 | Train instances: 273
+2026-08-05 22:19:37 | INFO | M06 | Test instances:  69
+2026-08-05 22:19:37 | INFO | M06 | Training RandomForestClassifier on 273 instances
+2026-08-05 22:19:37 | INFO | M06 | Training complete
+2026-08-05 22:19:37 | INFO | M06 | Loading dataset: penguins
+2026-08-05 22:19:37 | INFO | M06 | Loaded: 344 rows, 7 columns
+2026-08-05 22:19:37 | INFO | M06 | Model rows (after dropping missing): 342
+2026-08-05 22:19:37 | INFO | M06 | Train instances: 273
+2026-08-05 22:19:37 | INFO | M06 | Test instances:  69
+2026-08-05 22:19:37 | INFO | M06 | Training RandomForestClassifier on 273 instances
+2026-08-05 22:19:38 | INFO | M06 | Training complete
+2026-08-05 22:19:38 | INFO | M06 | Saved model to: C:\Users\abdel\AppData\Local\Temp\pytest-of-abdel\pytest-1\test_save_model_creates_file0\model.joblib
+2026-08-05 22:19:38 | INFO | M06 | Loading dataset: penguins
+2026-08-05 22:19:38 | INFO | M06 | Loaded: 344 rows, 7 columns
+2026-08-05 22:19:38 | INFO | M06 | Model rows (after dropping missing): 342
+2026-08-05 22:19:38 | INFO | M06 | Train instances: 273
+2026-08-05 22:19:38 | INFO | M06 | Test instances:  69
+2026-08-05 22:19:38 | INFO | M06 | Training RandomForestClassifier on 273 instances
+2026-08-05 22:19:38 | INFO | M06 | Training complete
+2026-08-05 22:19:38 | INFO | M06 | Saved model to: C:\Users\abdel\AppData\Local\Temp\pytest-of-abdel\pytest-1\test_save_model_reloadable0\model.joblib
