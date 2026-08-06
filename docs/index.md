@@ -46,9 +46,245 @@ Was it easy, or surprisingly challenging and why do you think so?
 
 ## Phase 5. Custom Project
 
-Describe your custom project and how you made your modeling decisions.
+For Phase 5, I applied the model-serving workflow to a new binary
+classification problem. I created a custom machine learning project that
+estimates whether a survey respondent belongs to the diabetes or prediabetes
+class.
 
-Be specific about what changed from the example project.
+This project is for educational purposes only. The model output is not a
+medical diagnosis and should not replace professional medical advice,
+laboratory testing, or treatment.
+
+### Basis and Data
+
+The original example project used the Palmer Penguins dataset and trained a
+model to predict Penguin species from four physical measurements.
+
+For my custom project, I used:
+
+```text
+data/raw/diabetes.csv
+```
+
+The dataset contains 70,692 rows and 22 columns. The target column is:
+
+```text
+Diabetes_binary
+```
+
+The target is balanced:
+
+```text
+0.0    35,346
+1.0    35,346
+```
+
+The two target classes represent:
+
+- `0`: No diabetes
+- `1`: Diabetes or prediabetes
+
+I selected the following eight input features:
+
+- `HighBP`
+- `HighChol`
+- `BMI`
+- `Smoker`
+- `PhysActivity`
+- `GenHlth`
+- `Age`
+- `Income`
+
+I selected these features because they provide a manageable combination of
+health, lifestyle, and demographic indicators. A limitation is that the data
+comes from survey responses and encoded categories. The model therefore
+demonstrates classification and serving techniques, but it must not be treated
+as a clinical diagnostic system.
+
+### Custom Model and Training Process
+
+I created the following custom training module:
+
+```text
+src/mlstudio/model_builder_abdellah.py
+```
+
+I ran it from the repository root with:
+
+```shell
+uv run python -m mlstudio.model_builder_abdellah
+```
+
+The script:
+
+1. Loaded `data/raw/diabetes.csv`.
+2. Selected the target and eight model features.
+3. Removed rows with missing required values.
+4. Created stratified training and testing datasets.
+5. Trained a `RandomForestClassifier`.
+6. Evaluated the model on held-out testing data.
+7. Saved the model, metrics, and feature-importance results.
+
+The data was divided into:
+
+```text
+Training instances: 56,553
+Testing instances: 14,139
+```
+
+The model produced these testing results:
+
+```text
+Accuracy:  0.742
+Precision: 0.722
+Recall:    0.788
+F1 score:  0.753
+Confusion matrix: [[4922, 2148], [1502, 5567]]
+```
+
+The accuracy shows that approximately 74.2% of the held-out records were
+classified correctly. The recall of 0.788 means that the model identified
+approximately 78.8% of the positive diabetes or prediabetes cases in the test
+set.
+
+The most important model features were:
+
+| Feature | Importance |
+|---|---:|
+| GenHlth | 0.290212 |
+| HighBP | 0.217731 |
+| BMI | 0.173942 |
+| Age | 0.132030 |
+| HighChol | 0.107833 |
+| Income | 0.054818 |
+| PhysActivity | 0.015127 |
+| Smoker | 0.008306 |
+
+The model-building workflow created these artifacts:
+
+```text
+artifacts/diabetes_model_abdellah.joblib
+artifacts/diabetes_metrics_abdellah.json
+artifacts/diabetes_feature_importance_abdellah.csv
+```
+
+### Custom Model Serving Approach
+
+I created the following custom FastAPI service:
+
+```text
+src/mlstudio/serve_diabetes_abdellah.py
+```
+
+I started the service with:
+
+```shell
+uv run fastapi dev src/mlstudio/serve_diabetes_abdellah.py
+```
+
+The service loads the saved model bundle when the application starts. It
+provides two endpoints:
+
+```text
+GET  /health
+POST /predict
+```
+
+The `/health` endpoint verifies that the API and custom model are available. It
+returned:
+
+```json
+{
+  "status": "ok",
+  "service": "Diabetes Risk Classification API",
+  "author": "Abdellah Boudlal",
+  "model_loaded": true,
+  "model_path": "artifacts\\diabetes_model_abdellah.joblib",
+  "feature_count": 8,
+  "educational_use_only": true
+}
+```
+
+The `/predict` endpoint uses Pydantic validation to receive eight input values,
+convert them into the feature order expected by the trained model, and return a
+classification and estimated probability.
+
+I tested the endpoint with:
+
+```powershell
+$body = @{
+    high_bp        = 1
+    high_chol      = 1
+    bmi            = 32
+    smoker         = 0
+    phys_activity  = 0
+    general_health = 4
+    age_group      = 10
+    income_group   = 5
+} | ConvertTo-Json
+
+Invoke-RestMethod `
+    -Uri "http://127.0.0.1:8000/predict" `
+    -Method Post `
+    -ContentType "application/json" `
+    -Body $body |
+    ConvertTo-Json
+```
+
+The API returned:
+
+```json
+{
+  "prediction": 1,
+  "prediction_label": "Diabetes or prediabetes",
+  "probability_diabetes_or_prediabetes": 0.8701,
+  "educational_use_only": true,
+  "disclaimer": "This model output is not a medical diagnosis and must not replace professional medical advice or testing."
+}
+```
+
+This result confirms that the API successfully loaded my custom artifact,
+validated the request, generated a prediction, and returned structured JSON.
+
+### What Changed from the Example
+
+The example project predicted one of three Penguin species using four physical
+measurements.
+
+My custom project instead:
+
+- uses `data/raw/diabetes.csv`;
+- predicts a binary health-related class;
+- uses eight health, lifestyle, and demographic features;
+- saves the model together with its feature names and class labels;
+- saves separate JSON metrics and CSV feature-importance results;
+- validates requests with a custom Pydantic model;
+- returns both a predicted class and an estimated probability;
+- includes an educational-use disclaimer;
+- provides a custom `/health` endpoint.
+
+### Summary
+
+I implemented a complete custom machine learning serving workflow. I loaded and
+prepared a new dataset, selected features, created stratified training and test
+sets, trained a Random Forest classifier, evaluated the model, saved multiple
+artifacts, loaded the saved model into FastAPI, validated incoming requests, and
+returned predictions as JSON.
+
+The model achieved an accuracy of `0.742`, recall of `0.788`, and F1 score of
+`0.753`. The strongest feature in the trained model was `GenHlth`, followed by
+`HighBP`, `BMI`, and `Age`.
+
+This project helped me understand how a trained model can be transformed into a
+reusable prediction service. The same workflow could be applied to problems
+such as flight-delay prediction, customer churn, fraud detection, equipment
+failure, or other classification tasks.
+
+### Evidence
+
+Add the screenshot showing the successful custom API prediction below:
+
+![Custom diabetes API prediction](./images/diabetes_api_prediction_abdellah.png)
 
 ### Basis and Data
 

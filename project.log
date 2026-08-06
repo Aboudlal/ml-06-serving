@@ -586,3 +586,81 @@ dtype: int64
 2026-08-05 22:19:38 | INFO | M06 | Training RandomForestClassifier on 273 instances
 2026-08-05 22:19:38 | INFO | M06 | Training complete
 2026-08-05 22:19:38 | INFO | M06 | Saved model to: C:\Users\abdel\AppData\Local\Temp\pytest-of-abdel\pytest-1\test_save_model_reloadable0\model.joblib
+2026-08-05 22:27:24 | INFO | M06-CUSTOM | === RUN START ===
+2026-08-05 22:27:24 | INFO | M06-CUSTOM | project=M06-CUSTOM
+2026-08-05 22:27:24 | INFO | M06-CUSTOM | repo_dir=ml-06-serving
+2026-08-05 22:27:24 | INFO | M06-CUSTOM | python=3.14.2
+2026-08-05 22:27:24 | INFO | M06-CUSTOM | os=Windows 11
+2026-08-05 22:27:24 | INFO | M06-CUSTOM | shell=powershell
+2026-08-05 22:27:24 | INFO | M06-CUSTOM | cwd=.
+2026-08-05 22:27:24 | INFO | M06-CUSTOM | github_actions=False
+2026-08-05 22:27:24 | INFO | M06-CUSTOM | Load data.................
+2026-08-05 22:27:24 | INFO | M06-CUSTOM | Loading dataset from: data\raw\diabetes.csv
+2026-08-05 22:27:24 | INFO | M06-CUSTOM | Loaded: 70692 rows, 22 columns
+2026-08-05 22:27:24 | INFO | M06-CUSTOM | Target distribution:
+Diabetes_binary
+0.0    35346
+1.0    35346
+Name: count, dtype: int64
+2026-08-05 22:27:24 | INFO | M06-CUSTOM | Model rows after selecting required columns and removing missing values: 70692
+2026-08-05 22:27:24 | INFO | M06-CUSTOM | Split data................
+2026-08-05 22:27:24 | INFO | M06-CUSTOM | Training instances: 56553
+2026-08-05 22:27:24 | INFO | M06-CUSTOM | Testing instances: 14139
+2026-08-05 22:27:24 | INFO | M06-CUSTOM | Train model...............
+2026-08-05 22:27:24 | INFO | M06-CUSTOM | Training RandomForestClassifier on 56553 instances
+2026-08-05 22:27:28 | INFO | M06-CUSTOM | Training complete
+2026-08-05 22:27:28 | INFO | M06-CUSTOM | Evaluate model............
+2026-08-05 22:27:28 | INFO | M06-CUSTOM | Accuracy:  0.742
+2026-08-05 22:27:28 | INFO | M06-CUSTOM | Precision: 0.722
+2026-08-05 22:27:28 | INFO | M06-CUSTOM | Recall:    0.788
+2026-08-05 22:27:28 | INFO | M06-CUSTOM | F1 score:  0.753
+2026-08-05 22:27:28 | INFO | M06-CUSTOM | Confusion matrix: [[4922, 2148], [1502, 5567]]
+2026-08-05 22:27:28 | INFO | M06-CUSTOM | Save artifacts............
+2026-08-05 22:27:28 | INFO | M06-CUSTOM | Saved model to: artifacts\diabetes_model_abdellah.joblib
+2026-08-05 22:27:28 | INFO | M06-CUSTOM | Saved metrics to: artifacts\diabetes_metrics_abdellah.json
+2026-08-05 22:27:28 | INFO | M06-CUSTOM | Saved feature importance to: artifacts\diabetes_feature_importance_abdellah.csv
+2026-08-05 22:27:28 | INFO | M06-CUSTOM | Feature importance:
+        feature  importance
+5       GenHlth    0.290212
+0        HighBP    0.217731
+2           BMI    0.173942
+6           Age    0.132030
+1      HighChol    0.107833
+7        Income    0.054818
+4  PhysActivity    0.015127
+3        Smoker    0.008306
+2026-08-05 22:27:28 | INFO | M06-CUSTOM | Summarize.................
+2026-08-05 22:27:28 | INFO | M06-CUSTOM | ========================
+2026-08-05 22:27:28 | INFO | M06-CUSTOM | CUSTOM PROJECT SUMMARY
+2026-08-05 22:27:28 | INFO | M06-CUSTOM | ========================
+2026-08-05 22:27:28 | INFO | M06-CUSTOM | Dataset:  data\raw\diabetes.csv
+2026-08-05 22:27:28 | INFO | M06-CUSTOM | Target:   Diabetes_binary
+2026-08-05 22:27:28 | INFO | M06-CUSTOM | Features: ['HighBP', 'HighChol', 'BMI', 'Smoker', 'PhysActivity', 'GenHlth', 'Age', 'Income']
+2026-08-05 22:27:28 | INFO | M06-CUSTOM | Model:    artifacts\diabetes_model_abdellah.joblib
+2026-08-05 22:27:28 | INFO | M06-CUSTOM | ========================
+2026-08-05 22:27:28 | INFO | M06-CUSTOM | ========================
+2026-08-05 22:27:28 | INFO | M06-CUSTOM | Executed successfully!
+2026-08-05 22:27:28 | INFO | M06-CUSTOM | ========================
+2026-08-05 22:30:48 | INFO | M06-CUSTOM-API | === RUN START ===
+2026-08-05 22:30:48 | INFO | M06-CUSTOM-API | project=M06-CUSTOM-API
+2026-08-05 22:30:48 | INFO | M06-CUSTOM-API | repo_dir=ml-06-serving
+2026-08-05 22:30:48 | INFO | M06-CUSTOM-API | python=3.14.2
+2026-08-05 22:30:48 | INFO | M06-CUSTOM-API | os=Windows 11
+2026-08-05 22:30:48 | INFO | M06-CUSTOM-API | shell=powershell
+2026-08-05 22:30:48 | INFO | M06-CUSTOM-API | cwd=.
+2026-08-05 22:30:48 | INFO | M06-CUSTOM-API | github_actions=False
+2026-08-05 22:30:48 | INFO | M06-CUSTOM-API | Loading custom model from: artifacts\diabetes_model_abdellah.joblib
+2026-08-05 22:30:48 | INFO | M06-CUSTOM-API | Custom diabetes model loaded successfully
+2026-08-05 22:30:52 | INFO | M06-CUSTOM-API | === RUN START ===
+2026-08-05 22:30:52 | INFO | M06-CUSTOM-API | project=M06-CUSTOM-API
+2026-08-05 22:30:52 | INFO | M06-CUSTOM-API | repo_dir=ml-06-serving
+2026-08-05 22:30:52 | INFO | M06-CUSTOM-API | python=3.14.2
+2026-08-05 22:30:52 | INFO | M06-CUSTOM-API | os=Windows 11
+2026-08-05 22:30:52 | INFO | M06-CUSTOM-API | shell=powershell
+2026-08-05 22:30:52 | INFO | M06-CUSTOM-API | cwd=.
+2026-08-05 22:30:52 | INFO | M06-CUSTOM-API | github_actions=False
+2026-08-05 22:30:52 | INFO | M06-CUSTOM-API | Loading custom model from: artifacts\diabetes_model_abdellah.joblib
+2026-08-05 22:30:52 | INFO | M06-CUSTOM-API | Custom diabetes model loaded successfully
+2026-08-05 22:30:58 | INFO | M06-CUSTOM-API | Health endpoint requested
+2026-08-05 22:31:54 | INFO | M06-CUSTOM-API | Custom diabetes prediction request received
+2026-08-05 22:31:54 | INFO | M06-CUSTOM-API | Prediction returned: class=1, label=Diabetes or prediabetes

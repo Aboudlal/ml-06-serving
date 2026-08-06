@@ -1,0 +1,27 @@
+{
+    "accuracy": 0.7418487870429309,
+    "precision": 0.7215813350615684,
+    "recall": 0.787522987692743,
+    "f1_score": 0.7531114718614719,
+    "confusion_matrix": [
+        [
+            4922,
+            2148
+        ],
+        [
+            1502,
+            5567
+        ]
+    ],
+    "training_features": [
+        "HighBP",
+        "HighChol",
+        "BMI",
+        "Smoker",
+        "PhysActivity",
+        "GenHlth",
+        "Age",
+        "Income"
+    ],
+    "target": "Diabetes_binary"
+}

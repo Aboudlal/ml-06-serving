@@ -405,8 +405,15 @@ prediction request.
 I ran the customized service with:
 
 ```shell
+
+# Run the customized Penguin API with a health endpoint
 uv run fastapi dev src/mlstudio/serve_abdellah.py
 
+# PHASE 5: Train and save the custom diabetes classification model
+uv run python -m mlstudio.model_builder_abdellah
+
+# PHASE 5: Run the custom diabetes classification API
+uv run fastapi dev src/mlstudio/serve_diabetes_abdellah.py
 ## Findings and Visuals
 
 Take screenshots of your charts and provide them here with a discussion.
